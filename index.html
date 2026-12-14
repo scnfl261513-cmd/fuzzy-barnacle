@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>히스토리 루트: 1919년의 선택</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@300;400;700&display=swap');
+
+        :root {
+            --bg-color: #1a1a1a;
+            --text-color: #e0d8c8;
+            --accent-color: #c49a45;
+            --card-bg: #2a2a2a;
+            --border-color: #3a3a3a;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Noto Serif KR', serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            border-bottom: 1px solid var(--accent-color);
+            padding-bottom: 20px;
+        }
+
+        h1 {
+            color: var(--accent-color);
+            font-size: 2rem;
+            margin: 0 0 10px 0;
+        }
+
+        .subtitle {
+            font-size: 1rem;
+            opacity: 0.8;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 30px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+            display: none;
+            animation: fadeIn 0.5s ease-in;
+        }
+
+        .card.active {
+            display: block;
+        }
+
+        .scenario-text {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            word-break: keep-all;
+        }
+
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        button {
+            background-color: transparent;
+            color: var(--text-color);
+            border: 1px solid var(--accent-color);
+            padding: 15px;
+            font-size: 1rem;
+            font-family: 'Noto Serif KR', serif;
+            cursor: pointer;
+            border-radius: 4px;
+            transition: all 0.3s ease;
+            text-align: left;
+        }
+
+        button:hover {
+            background-color: var(--accent-color);
+            color: var(--bg-color);
+        }
+
+        .history-fact {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px dashed var(--border-color);
+            font-size: 0.95rem;
+            color: #b0a898;
+        }
+
+        .source {
+            font-size: 0.8rem;
+            margin-top: 15px;
+            opacity: 0.6;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .timeline-date {
+            color: var(--accent-color);
+            font-weight: bold;
+            margin-bottom: 10px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>히스토리 루트</h1>
+        <div class="subtitle">1919년 3월, 당신의 선택이 역사가 됩니다</div>
+    </header>
+
+    <!-- 시작 화면 -->
+    <div id="screen-start" class="card active">
+        <div class="scenario-text">
+            <span class="timeline-date">1919년 2월 28일 밤, 경성</span>
+            당신은 평범한 학생입니다. 방금 전, 보성사에서 비밀리에 인쇄된 '독립선언서' 뭉치를 전달받았습니다. 내일 파고다 공원에서 있을 만세 운동을 위해, 동 트기 전까지 시내 주요 거점에 이 선언서를 무사히 배포해야 합니다.
+        </div>
+        <div class="btn-group">
+            <button onclick="nextScreen('screen-q1')">선언서를 품에 숨기고 밖으로 나선다</button>
+        </div>
+    </div>
+
+    <!-- 시나리오 1 -->
+    <div id="screen-q1" class="card">
+        <div class="scenario-text">
+            <span class="timeline-date">종로 거리</span>
+            통금 시간이 지나 거리가 어둡습니다. 멀리서 일제 헌병들의 순찰 랜턴 불빛이 보입니다. 헌병들은 수상한 사람을 닥치는 대로 검문하고 있습니다. 어떻게 이동하시겠습니까?
+        </div>
+        <div class="btn-group">
+            <button onclick="nextScreen('screen-end-fail')">시간이 촉박하니 어둠을 틈타 대로변으로 빠르게 이동한다.</button>
+            <button onclick="nextScreen('screen-q2')">시간이 걸리더라도 헌병을 피해 좁고 복잡한 뒷골목으로 우회한다.</button>
+        </div>
+    </div>
+
+    <!-- 시나리오 2 -->
+    <div id="screen-q2" class="card">
+        <div class="scenario-text">
+            <span class="timeline-date">뒷골목 어귀</span>
+            골목을 걷던 중, 평소 안면이 있던 순사(한국인 경찰)와 마주쳤습니다. 그는 당신의 부자연스러운 옷차림을 보고 의심스러운 눈빛으로 다가와 짐을 확인하려 합니다.
+        </div>
+        <div class="btn-group">
+            <button onclick="nextScreen('screen-end-fail2')">순사를 힘으로 밀치고 무작정 도망친다.</button>
+            <button onclick="nextScreen('screen-end-success')">학교 교재라고 둘러대며 태연하게 위기를 넘기려 시도한다.</button>
+        </div>
+    </div>
+
+    <!-- 실패 엔딩 1 -->
+    <div id="screen-end-fail" class="card">
+        <div class="scenario-text">
+            <span class="timeline-date">결과: 검거</span>
+            대로변에서 순찰 중이던 헌병대에게 발각되었습니다. 품속에 있던 독립선언서가 발각되어 즉각 경무총감부로 압송되었습니다. 당신의 임무는 실패했습니다.
+        </div>
+        <div class="history-fact">
+            <strong>[역사의 기록]</strong><br>
+            실제 3.1 운동 당시 수많은 학생과 시민들이 선언서 배포 중 검거되었습니다. 일제 경찰의 심문 조서와 공판 기록에 따르면, 이들은 혹독한 취조를 받으면서도 배후를 발설하지 않고 조선 독립의 당위성을 주장했습니다.
+            <div class="source">출처: 독립기념관 한국독립운동정보시스템 - 일제 경찰 취조 기록 사료</div>
+        </div>
+        <div class="btn-group" style="margin-top:20px;">
+            <button onclick="location.reload()">다시 도전하기</button>
+        </div>
+    </div>
+    
+    <!-- 실패 엔딩 2 -->
+    <div id="screen-end-fail2" class="card">
+        <div class="scenario-text">
+            <span class="timeline-date">결과: 도주 중 검거</span>
+            골목에서 순사를 밀치고 도망쳤으나, 호각 소리를 듣고 달려온 헌병들에게 포위되고 말았습니다. 무력 저항으로 인해 더 가혹한 취조를 받게 됩니다.
+        </div>
+        <div class="history-fact">
+            <strong>[역사의 기록]</strong><br>
+            당시 일제는 정보망을 총동원하여 낌새를 채려 했으나, 민중들의 철저한 보안 유지로 3월 1일 직전까지 대규모 시위 계획을 정확히 파악하지 못했습니다. 그러나 개별 연락망을 담당하던 이들 중 일부는 불심검문에 걸려 희생되기도 했습니다.
+            <div class="source">출처: 독립기념관 3·1운동 사료 및 재판기록</div>
+        </div>
+        <div class="btn-group" style="margin-top:20px;">
+            <button onclick="location.reload()">다시 도전하기</button>
+        </div>
+    </div>
+
+    <!-- 성공 엔딩 -->
+    <div id="screen-end-success" class="card">
+        <div class="scenario-text">
+            <span class="timeline-date">결과: 임무 완수</span>
+            침착한 대응으로 검문을 무사히 넘겼습니다. 새벽이 밝아오기 전, 담당 구역의 학생 대표와 시민들에게 독립선언서를 모두 전달했습니다. 다음 날, 파고다 공원과 전국 방방곡곡에서 "대한독립만세"의 함성이 울려 퍼집니다.
+        </div>
+        <div class="history-fact">
+            <strong>[역사의 기록]</strong><br>
+            1919년 2월 27일 밤, 보성사에서 2만 1천 장의 독립선언서가 비밀리에 인쇄되었습니다. 이 선언서는 천도교, 기독교, 불교계 인사들과 수많은 학생들의 손을 거쳐 전국으로 배포되었습니다. 이름 없는 다양한 나이대의 민중들이 목숨을 걸고 이어진 연락망 덕분에 3.1 만세운동은 전국적, 거족적 항일 운동으로 번질 수 있었습니다.
+            <div class="source">출처: 독립기념관 한국독립운동정보시스템 - 보성사 비밀 인쇄 사료</div>
+        </div>
+        <div class="btn-group" style="margin-top:20px;">
+            <button onclick="location.reload()">다시 체험하기</button>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    function nextScreen(screenId) {
+        // 모든 카드 숨기기
+        const cards = document.querySelectorAll('.card');
+        cards.forEach(card => card.classList.remove('active'));
+        
+        // 선택한 카드 보여주기
+        const nextCard = document.getElementById(screenId);
+        if(nextCard) {
+            nextCard.classList.add('active');
+        }
+    }
+</script>
+
+</body>
+</html>
